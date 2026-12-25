@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>릴스·쇼츠·틱톡 세이프존 미리보기 &amp; 캡션 첫 줄 접힘/글자수 체크기 (무료·로컬)</title>
+  <meta name="description" content="서버 업로드·개인정보 수집 없이 브라우저에서 바로 쓰는 무료 도구. 인스타그램 릴스(9:16)·유튜브 쇼츠(9:16)·틱톡(9:16)·캐러셀(4:5) UI 가림 영역 세이프존 미리보기, 모바일 캡션 첫 줄 접힘 확인, 공정위 대가성 고지(2024.12 시행) 원클릭 점검." />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="릴스·쇼츠·틱톡 세이프존 미리보기 &amp; 캡션 체크기" />
+  <meta property="og:description" content="100% 브라우저 로컬 처리(서버 업로드 없음). 릴스·쇼츠·틱톡 안전영역 오버레이와 모바일 '더보기' 접힘 구간을 한눈에 확인하세요." />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="theme-color" content="#0b0f19" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f8fc" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "업로드한 이미지나 영상이 서버로 전송되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 모든 파일 미리보기와 텍스트 계산은 사용자의 브라우저 내부(로컬 메모리)에서만 처리되며 외부 서버로 전송되거나 저장되지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "릴스와 쇼츠 세이프존은 기기마다 똑같나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "스마트폰 화면 비율, 앱 버전, OS 글자 크기에 따라 UI 위치가 조금씩 달라집니다. 본 도구의 오버레이는 보수적인 안전 가이드라인이며 중요 자막·핵심 요소는 중앙 안전 구역 안에 배치하는 것을 권장합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "공정위 대가성 고지 문구는 언제 첫 줄에 넣어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2024년 12월 개정·시행된 추천·보증 지침(2025.12.2 Q&A 안내서 배포)에 따라 제휴 수수료나 경제적 대가를 받는 게시물은 모바일에서 접히지 않도록 본문 첫 부분 등 쉽게 찾을 수 있는 위치에 짧은 문구로 명확히 표시해야 합니다. 무료 배포 게시물은 고지 문구가 필요하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "틱톡·쇼츠·릴스 세이프존을 모두 확인할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 상단 플랫폼 버튼에서 인스타그램 릴스, 유튜브 쇼츠, 틱톡, 인스타 캐러셀(4:5)을 오가며 상·하·우측 버튼 가림 영역 오버레이를 실시간으로 켜고 끌 수 있습니다. 불투명도 슬라이더로 가이드라인과 오버레이 농도를 조절합니다."
+          }
+        }
+      ]
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #121826;
+      --surface-2: #192235;
+      --border: #26324a;
+      --text: #eef2ff;
+      --muted: #9aa7c2;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --ok: #22c55e;
+      --ok-soft: rgba(34, 197, 94, 0.15);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.16);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+      --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 15% 0%, #172038 0%, var(--bg) 45%);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    /* Top Header */
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .pill.local {
+      border-color: rgba(34, 197, 94, 0.35);
+      background: var(--ok-soft);
+      color: #86efac;
+    }
+    .pill.accent {
+      border-color: rgba(99, 102, 241, 0.4);
+      background: var(--accent-soft);
+      color: #c7d2fe;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 780px;
+    }
+
+    /* Privacy Notice Bar */
+    .privacy-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      color: #bbf7d0;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    /* Optional Monetization Slot (hidden by default) */
+    .monetization-slot {
+      display: none;
+      margin: 18px 0;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border);
+      background: var(--surface);
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Main Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .card-title h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .meta-tag {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .control-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .seg {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .seg button {
+      flex: 1 1 auto;
+      white-space: nowrap;
+      padding: 8px 8px;
+      font-size: 12.5px;
+      letter-spacing: -0.02em;
+    }
+    .seg.three button {
+      flex: 1 1 0;
+      font-size: 12.5px;
+      padding: 8px 10px;
+    }
+    @media (max-width: 520px) {
+      .seg button { flex: 1 1 calc(33.333% - 6px); }
+      .seg.three button { flex: 1 1 calc(33.333% - 6px); }
+    }
+    .theme-toggle {
+      margin-left: auto;
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 999px;
+    }
+
+    /* Cross-link slots (T1 @aitech.teacher · T2 2026 연말 테스트) — window.CROSS_LINKS 설정 시 활성 */
+    .cross-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 18px 0;
+    }
+    .cross-links[hidden] { display: none; }
+    .cross-links-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .cross-link {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 1px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      max-width: 100%;
+    }
+    .cross-link:hover { border-color: var(--accent); }
+    .cross-link .cross-note { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+    button, .btn {
+      font-family: var(--font);
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+    button:hover, .btn:hover {
+      border-color: #3f5175;
+      background: #202c44;
+    }
+    button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    button.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    button.ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--muted);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .file-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      color: #e0e7ff;
+      cursor: pointer;
+    }
+    .file-label:hover { background: rgba(99, 102, 241, 0.25); }
+    input[type="file"] { display: none; }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+    .chk input { accent-color: var(--accent); width: 15px; height: 15px; }
+
+    /* Phone Stage Preview */
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      max-width: 315px;
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(155deg, #1e293b 0%, #0f172a 48%, #312e81 100%);
+      border: 2px solid #334155;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      user-select: none;
+    }
+    .phone-frame.ratio-4-5 {
+      aspect-ratio: 4 / 5;
+      max-width: 335px;
+    }
+    .stage-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .sample-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 26px;
+      text-align: center;
+      gap: 12px;
+      background:
+        radial-gradient(circle at 80% 15%, rgba(99, 102, 241, 0.35), transparent 46%),
+        radial-gradient(circle at 18% 82%, rgba(56, 189, 248, 0.25), transparent 44%),
+        linear-gradient(165deg, #111827 0%, #0f172a 60%, #1e1b4b 100%);
+    }
+    .sample-card .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #a5b4fc;
+      text-transform: uppercase;
+      background: rgba(99, 102, 241, 0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(165, 180, 252, 0.3);
+    }
+    .sample-card .big-title {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+    }
+    .sample-card .big-sub {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      max-width: 220px;
+    }
+    .sample-card .mini-cta {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    /* Alignment Guides */
+    .guide-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      z-index: 4;
+    }
+    .guide-layer.visible { display: block; }
+    .guide-center-v {
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 1px;
+      background: rgba(56, 189, 248, 0.72);
+      transform: translateX(-0.5px);
+    }
+    .guide-center-h {
+      position: absolute;
+      left: 0; right: 0; top: 50%;
+      height: 1px;
+      background: rgba(56, 189, 248, 0.72);
+      transform: translateY(-0.5px);
+    }
+    .guide-third-v1 { position: absolute; top: 0; bottom: 0; left: 33.333%; border-left: 1px dashed rgba(255,255,255,0.28); }
+    .guide-third-v2 { position: absolute; top: 0; bottom: 0; left: 66.666%; border-left: 1px dashed rgba(255,255,255,0.28); }
+    .guide-third-h1 { position: absolute; left: 0; right: 0; top: 33.333%; border-top: 1px dashed rgba(255,255,255,0.28); }
+    .guide-third-h2 { position: absolute; left: 0; right: 0; top: 66.666%; border-top: 1px dashed rgba(255,255,255,0.28); }
+
+    /* Safe-Zone Box */
+    .safebox {
+      position: absolute;
+      pointer-events: none;
+      border: 1.5px dashed rgba(34, 197, 94, 0.9);
+      background: rgba(34, 197, 94, 0.04);
+      border-radius: 6px;
+      z-index: 5;
+      display: none;
+    }
+    .safebox.visible { display: block; }
+    .safebox-label {
+      position: absolute;
+      top: 4px; left: 6px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #86efac;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Platform UI Overlays */
+    .overlay-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      --ov-alpha: 0.72;
+    }
+    .ov-zone {
+      position: absolute;
+      background: rgba(239, 68, 68, 0.34);
+      border: 1px solid rgba(252, 165, 165, 0.5);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      display: flex;
+      padding: 6px 10px;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+    }
+    .ov-top {
+      top: 0; left: 0; right: 0;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ov-right {
+      right: 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      padding: 10px 6px;
+    }
+    .ov-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 9px;
+      line-height: 1;
+      opacity: 0.95;
+    }
+    .ov-icon .circle {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.24);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+    }
+    .ov-bottom {
+      bottom: 0; left: 0; right: 0;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 5px;
+      padding: 10px 12px;
+    }
+    .ov-handle { font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .ov-handle .sub-btn {
+      font-size: 9px; padding: 2px 6px; border-radius: 4px;
+      background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.4);
+    }
+    .ov-line { font-size: 10px; opacity: 0.92; max-width: 78%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ov-audio { font-size: 9.5px; opacity: 0.85; }
+
+    .ratio-status {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .ratio-status.warn { color: #fcd34d; }
+    .ratio-status.ok { color: #86efac; }
+
+    /* Caption Checker */
+    textarea {
+      width: 100%;
+      min-height: 175px;
+      resize: vertical;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #0c1220;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.58;
+      padding: 13px 14px;
+      outline: none;
+    }
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+    @media (max-width: 600px) {
+      .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .metric {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      text-align: center;
+    }
+    .metric .num {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .metric .lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .metric.ok { border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.08); }
+    .metric.warn { border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.09); }
+
+    /* FTC Disclosure Box */
+    .ftc-box {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #0d1424;
+      margin-bottom: 14px;
+    }
+    .ftc-status {
+      margin-top: 8px;
+      font-size: 12.5px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .ftc-status.ok { border-color: rgba(34,197,94,0.4); background: var(--ok-soft); color: #bbf7d0; }
+    .ftc-status.warn { border-color: rgba(245,158,11,0.45); background: var(--warn-soft); color: #fde68a; }
+
+    /* Mobile Fold Preview */
+    .fold-preview {
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #0a0f1c;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .fold-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .mock-feed {
+      background: #141a2a;
+      border: 1px solid #26324a;
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #f1f5f9;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .mock-feed .acct { font-weight: 700; color: #fff; margin-right: 6px; }
+    .more-link {
+      color: #93c5fd;
+      cursor: pointer;
+      font-weight: 600;
+      margin-left: 4px;
+      text-decoration: none;
+    }
+    .fold-note {
+      margin-top: 7px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Tag pills */
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .tag-chip {
+      font-size: 11.5px;
+      color: #bfdbfe;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* FAQ */
+    .faq {
+      margin-top: 26px;
+    }
+    .faq h2 {
+      font-size: 18px;
+      margin: 0 0 12px;
+    }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      margin-bottom: 10px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+    }
+    details p {
+      margin: 9px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      border: 1px solid rgba(34, 197, 94, 0.55);
+      color: #bbf7d0;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 99;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== Light theme (data-theme="light") ===== */
+    html[data-theme="light"] {
+      --bg: #f4f7fc;
+      --surface: #ffffff;
+      --surface-2: #edf1f8;
+      --border: #d3dbea;
+      --text: #111a2e;
+      --muted: #586580;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --ok: #15803d;
+      --ok-soft: rgba(34, 197, 94, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --danger: #dc2626;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="light"], html[data-theme="light"] body {
+      background: radial-gradient(circle at 15% 0%, #e6edff 0%, var(--bg) 50%);
+    }
+    html[data-theme="light"] .pill.local { color: #166534; }
+    html[data-theme="light"] .pill.accent { color: #3730a3; }
+    html[data-theme="light"] .privacy-bar { color: #166534; background: rgba(34, 197, 94, 0.1); }
+    html[data-theme="light"] .file-label { color: #3730a3; }
+    html[data-theme="light"] button:hover, html[data-theme="light"] .btn:hover { background: #e3e9f5; border-color: #aab6cf; }
+    html[data-theme="light"] button.active,
+    html[data-theme="light"] button.active:hover,
+    html[data-theme="light"] button.primary,
+    html[data-theme="light"] button.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    html[data-theme="light"] .stage-wrap { background: #e8eef8; }
+    html[data-theme="light"] textarea { background: #ffffff; }
+    html[data-theme="light"] .ftc-box { background: #f8faff; }
+    html[data-theme="light"] .ftc-status { background: #ffffff; }
+    html[data-theme="light"] .ftc-status.ok { color: #166534; }
+    html[data-theme="light"] .ftc-status.warn { color: #92400e; }
+    html[data-theme="light"] .fold-preview { background: #f1f5fb; }
+    html[data-theme="light"] .mock-feed { background: #ffffff; color: #111827; border-color: #d3dbea; }
+    html[data-theme="light"] .mock-feed .acct { color: #111827; }
+    html[data-theme="light"] .more-link { color: #1d4ed8; }
+    html[data-theme="light"] .tag-chip { color: #1d4ed8; }
+    html[data-theme="light"] .metric.ok { background: rgba(34, 197, 94, 0.12); }
+    html[data-theme="light"] .metric.warn { background: rgba(245, 158, 11, 0.14); }
+    html[data-theme="light"] .toast { background: #ffffff; color: #166534; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18); }
+    html[data-theme="light"] .phone-frame { border-color: #cbd5e1; }
+    html[data-theme="light"] .monetization-slot { background: #ffffff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-row">
+        <span class="pill local">🔒 100% 브라우저 로컬 처리</span>
+        <span class="pill accent">무료 · 가입 없음</span>
+        <span class="pill">릴스 · 쇼츠 · 틱톡 9:16 · 캐러셀 4:5</span>
+        <button type="button" id="theme-toggle" class="ghost theme-toggle" aria-label="다크·라이트 모드 전환">☀️ 라이트 모드</button>
+      </div>
+      <h1>릴스·쇼츠 세이프존 미리보기 &amp; 캡션 첫 줄 접힘 체크기</h1>
+      <p class="subtitle">
+        업로드 전에 상단·우측 버튼·하단 캡션에 잘리는 자막과 모바일 <strong>‘더보기’ 전 첫 줄 노출 구간</strong>을 한 화면에서 점검하세요.
+        공정위 추천·보증 지침(2024.12 시행 기준) 대가성 고지 문구도 원클릭으로 삽입·확인할 수 있습니다.
+      </p>
+    </header>
+
+    <div class="privacy-bar">
+      <span>🛡️</span>
+      <span><strong>개인정보·파일 외부 전송 0건:</strong> 불러온 이미지·영상과 입력한 캡션은 사용자의 기기 브라우저 메모리에서만 처리되며 어떤 서버에도 업로드·저장되지 않습니다.</span>
+    </div>
+
+    <!-- 상단 수익화 슬롯 (기본 비활성: window.MONETIZATION_SLOTS.enabled = false) -->
+    <div id="slot-top" class="monetization-slot" aria-hidden="true"></div>
+
+    <!-- 상단 크로스링크 슬롯 (T1 @aitech.teacher · T2 2026 연말 테스트) — window.CROSS_LINKS URL 설정 시에만 표시 -->
+    <nav id="cross-links-top" class="cross-links" aria-label="연결된 무료 도구" hidden></nav>
+
+    <main class="grid">
+      <!-- 기능 1: 세이프존 미리보기 -->
+      <section class="card" aria-label="세이프존 미리보기">
+        <div class="card-title">
+          <h2>1. 세이프존 오버레이 미리보기</h2>
+          <span class="meta-tag" id="resolution-badge">9:16 (1080×1920)</span>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">플랫폼 UI 오버레이</span>
+          <div class="seg" id="platform-seg" role="group" aria-label="플랫폼 선택">
+            <button type="button" data-platform="reels" class="active">인스타 릴스</button>
+            <button type="button" data-platform="shorts">유튜브 쇼츠</button>
+            <button type="button" data-platform="tiktok">틱톡</button>
+            <button type="button" data-platform="carousel">캐러셀 4:5</button>
+            <button type="button" data-platform="none">끄기</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">
+            <span>이미지 / 영상 프레임 불러오기 (로컬)</span>
+          </span>
+          <div class="btn-row">
+            <label class="file-label" for="media-input">📁 파일 선택 (PNG·JPG·MP4·WebM)</label>
+            <input id="media-input" type="file" accept="image/*,video/*" />
+            <button type="button" id="reset-sample-btn" class="ghost">기본 샘플로 복원</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">
+            <span>가이드라인 · 오버레이 불투명도</span>
+            <strong id="opacity-val">72%</strong>
+          </span>
+          <input id="opacity-slider" type="range" min="15" max="100" value="72" />
+        </div>
+
+        <div class="control-group">
+          <div class="toggle-row">
+            <label class="chk">
+              <input id="guide-toggle" type="checkbox" checked />
+              중앙 정렬·삼분할 가이드
+            </label>
+            <label class="chk">
+              <input id="safebox-toggle" type="checkbox" checked />
+              안전 영역 점선 표시
+            </label>
+          </div>
+        </div>
+
+        <div class="stage-wrap">
+          <div id="phone-frame" class="phone-frame">
+            <div id="sample-card" class="sample-card">
+              <span class="kicker">샘플 미리보기 · @aitech.teacher</span>
+              <div class="big-title">자막이 버튼에<br />가리지 않는지 확인</div>
+              <div class="big-sub">핵심 제목과 강조 텍스트는 초록색 안전 영역 안에 배치하세요.</div>
+              <div class="mini-cta">내 파일로 바로 테스트</div>
+            </div>
+            <img id="preview-img" class="stage-media" alt="업로드된 미리보기 이미지" />
+            <video id="preview-video" class="stage-media" controls playsinline muted loop></video>
+
+            <div id="guide-layer" class="guide-layer visible">
+              <div class="guide-center-v"></div>
+              <div class="guide-center-h"></div>
+              <div class="guide-third-v1"></div>
+              <div class="guide-third-v2"></div>
+              <div class="guide-third-h1"></div>
+              <div class="guide-third-h2"></div>
+            </div>
+
+            <div id="safebox" class="safebox visible">
+              <span class="safebox-label">SAFE ZONE</span>
+            </div>
+
+            <div id="overlay-layer" class="overlay-layer"></div>
+          </div>
+
+          <div id="ratio-status" class="ratio-status">
+            기본 샘플 카드 표시 중 · 실제 이미지/영상을 올리면 원본 비율과 잘림 위험을 자동 확인합니다.
+          </div>
+        </div>
+      </section>
+
+      <!-- 기능 2: 캡션 체크기 -->
+      <section class="card" aria-label="캡션 첫 줄 접힘 및 글자수 체크기">
+        <div class="card-title">
+          <h2>2. 캡션 첫 줄 접힘 · 글자수 체크기</h2>
+          <span class="meta-tag">모바일 기준</span>
+        </div>
+
+        <div class="ftc-box">
+          <div class="control-label" style="margin-bottom: 8px;">
+            <span>공정위 대가성 고지 첫 줄 (2024.12 개정·시행 / 2025.12.2 Q&amp;A)</span>
+          </div>
+          <div class="seg three" id="ftc-seg" role="group" aria-label="고지 유형 선택">
+            <button type="button" data-ftc="free" class="active">무료 배포 (고지 없음)</button>
+            <button type="button" data-ftc="affiliate">제휴 링크</button>
+            <button type="button" data-ftc="own_paid">자사 유료 상품</button>
+          </div>
+          <div id="ftc-status" class="ftc-status ok">
+            무료 배포 모드: 경제적 대가가 없는 경우 고지 문구가 필요하지 않습니다.
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>캡션 입력</span>
+            <div class="btn-row">
+              <button type="button" id="load-sample-caption" class="ghost" style="padding:4px 9px;font-size:12px;">예시 문구 넣기</button>
+              <button type="button" id="clear-caption" class="ghost" style="padding:4px 9px;font-size:12px;">비우기</button>
+            </div>
+          </div>
+          <textarea id="caption-input" placeholder="여기에 릴스·쇼츠·캐러셀 캡션을 입력하세요..."></textarea>
+        </div>
+
+        <div class="metrics" aria-live="polite">
+          <div class="metric">
+            <div class="num" id="m-chars">0</div>
+            <div class="lbl">공백 포함</div>
+          </div>
+          <div class="metric">
+            <div class="num" id="m-nospace">0</div>
+            <div class="lbl">공백 제외</div>
+          </div>
+          <div class="metric">
+            <div class="num" id="m-bytes">0</div>
+            <div class="lbl">UTF-8 바이트</div>
+          </div>
+          <div class="metric">
+            <div class="num" id="m-lines">0</div>
+            <div class="lbl">줄바꿈 수</div>
+          </div>
+          <div class="metric" id="metric-tags">
+            <div class="num" id="m-tags">0</div>
+            <div class="lbl">해시태그 (권장 3~5)</div>
+          </div>
+        </div>
+
+        <div class="btn-row" style="justify-content: space-between; margin-bottom: 6px;">
+          <div id="tag-summary" style="font-size: 12.5px; color: var(--muted);">해시태그 없음 (권장 3~5개)</div>
+          <button type="button" id="copy-btn" class="primary">📋 캡션 원클릭 복사</button>
+        </div>
+        <div id="tag-list" class="tag-list"></div>
+
+        <div class="fold-preview">
+          <div class="fold-head">
+            <span>모바일 첫 줄 접힘(‘더보기’ 전 노출 구간) 미리보기</span>
+            <select id="fold-limit-select" style="background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:3px 7px;font-size:12px;">
+              <option value="55">릴스 오버레이 (약 55자)</option>
+              <option value="60">틱톡 캡션 (약 60자)</option>
+              <option value="125" selected>피드 캡션 (약 125자)</option>
+              <option value="45">쇼츠 제목 구간 (약 45자)</option>
+            </select>
+          </div>
+          <div id="mock-feed" class="mock-feed"></div>
+          <div id="fold-note" class="fold-note"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 하단 수익화 슬롯 (기본 비활성: window.MONETIZATION_SLOTS.enabled = false) -->
+    <div id="slot-bottom" class="monetization-slot" aria-hidden="true"></div>
+
+    <!-- 하단 크로스링크 슬롯 (T1 · T2) -->
+    <nav id="cross-links-bottom" class="cross-links" aria-label="연결된 무료 도구" hidden></nav>
+
+    <!-- FAQ -->
+    <section class="faq" aria-label="자주 묻는 질문">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <details>
+        <summary>업로드한 이미지나 영상이 서버로 전송되나요?</summary>
+        <p>아니요. 이 페이지는 100% 정적 HTML/CSS/JS로 동작하며, 파일은 브라우저의 로컬 메모리(`URL.createObjectURL`)에서만 표시됩니다. 서버 전송·개인정보 수집·쿠키 추적이 없습니다.</p>
+      </details>
+      <details>
+        <summary>세이프존 빨간 영역은 실제 앱과 100% 동일한가요?</summary>
+        <p>기종(노치·화면 비율), OS 글자 크기, 플랫폼 앱 버전에 따라 버튼 위치가 조금씩 달라집니다. 핵심 제목과 CTA 문구는 초록색 점선 안전 영역 안에 두는 보수적 기준을 권장합니다.</p>
+      </details>
+      <details>
+        <summary>공정위 대가성 고지 문구는 언제 첫 줄에 넣어야 하나요?</summary>
+        <p>2024년 12월 개정·시행된 추천·보증 심사지침(2025.12.2 Q&amp;A 안내서 배포)에 따라 경제적 대가(제휴 수수료, 협찬 등)가 있는 게시물은 모바일에서 접히지 않는 첫 부분에 짧은 문구로 명확히 표시해야 합니다. 무료 배포 자료만 있는 경우 고지 문구를 비워 두면 됩니다.</p>
+      </details>
+      <details>
+        <summary>해시태그는 왜 3~5개를 권장하나요?</summary>
+        <p>과도한 태그 나열보다 게시물 핵심 주제와 직결된 3~5개 태그가 가독성과 주제 분류에 유리합니다. 실제 노출 성과는 계정별 인사이트에서 직접 확인하세요.</p>
+      </details>
+      <details>
+        <summary>틱톡·쇼츠·릴스 세이프존을 모두 확인할 수 있나요?</summary>
+        <p>네. 상단 플랫폼 버튼에서 인스타그램 릴스, 유튜브 쇼츠, 틱톡, 인스타 캐러셀(4:5)을 오가며 상·하·우측 버튼 가림 영역 오버레이를 실시간으로 켜고 끌 수 있습니다. 불투명도 슬라이더로 가이드라인과 오버레이 농도를 조절합니다.</p>
+      </details>
+    </section>
+
+    <footer>
+      <span>© 2026 AI 협업 스튜디오 · T4 웹툴 1호 · 정적 무결제 유틸리티 v1.1</span>
+      <span>개인정보 비수집 · 서버 업로드 없음 · 광고/제휴 슬롯 비활성 대기</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * MONETIZATION_SLOTS (기본값: 전부 비활성 — 정산 계좌·동의 설정 전 리스크 제로)
+     * 추후 보호자/본인 정산 계좌 및 광고 승인 완료 시 enabled: true 로 전환하고
+     * 각 슬롯 HTML/스크립트를 채워 넣으면 즉시 활성화됩니다.
+     * =========================================================================
+     */
+    window.MONETIZATION_SLOTS = {
+      enabled: false,
+      topBanner: {
+        // 예: AdFit / AdSense 배너 코드 또는 제휴 안내 HTML
+        html: "",
+      },
+      bottomBanner: {
+        // 예: 제작자 응원하기(후원) 버튼 또는 자사 스타터킷 링크 카드 HTML
+        html: "",
+      },
+    };
+
+    /**
+     * =========================================================================
+     * CROSS_LINKS — T1(@aitech.teacher) · T2(2026 연말 테스트) 크로스링크 슬롯
+     * URL을 확정해 채워 넣으면 상단·하단에 링크 카드가 자동으로 표시됩니다.
+     * (빈 문자열이면 비활성 = 화면에 표시되지 않음)
+     * =========================================================================
+     */
+    window.CROSS_LINKS = {
+      t1: {
+        label: "@aitech.teacher — AI 활용 Before/After 무료 치트시트",
+        note: "T1 · 인스타 캐러셀 실전 자료",
+        url: "",
+      },
+      t2: {
+        label: "2026 연말 결산 · 나의 2027 생존 캐릭터 테스트",
+        note: "T2 · 8문항 무료 테스트",
+        url: "",
+      },
+    };
+
+    (function renderCrossLinks() {
+      const cfg = window.CROSS_LINKS || {};
+      const items = Object.values(cfg).filter((it) => it && /^https?:\/\//.test(it.url || ""));
+      if (!items.length) return;
+      ["cross-links-top", "cross-links-bottom"].forEach((id) => {
+        const host = document.getElementById(id);
+        if (!host) return;
+        host.innerHTML = '<span class="cross-links-label">함께 보면 좋은 무료 도구</span>';
+        items.forEach((it) => {
+          const a = document.createElement("a");
+          a.className = "cross-link";
+          a.href = it.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          const title = document.createElement("span");
+          title.textContent = it.label || it.url;
+          a.appendChild(title);
+          if (it.note) {
+            const note = document.createElement("span");
+            note.className = "cross-note";
+            note.textContent = it.note;
+            a.appendChild(note);
+          }
+          host.appendChild(a);
+        });
+        host.hidden = false;
+      });
+    })();
+
+    (function initMonetization() {
+      const cfg = window.MONETIZATION_SLOTS;
+      if (!cfg || !cfg.enabled) return;
+      if (cfg.topBanner && cfg.topBanner.html) {
+        const el = document.getElementById("slot-top");
+        el.innerHTML = cfg.topBanner.html;
+        el.style.display = "block";
+        el.setAttribute("aria-hidden", "false");
+      }
+      if (cfg.bottomBanner && cfg.bottomBanner.html) {
+        const el = document.getElementById("slot-bottom");
+        el.innerHTML = cfg.bottomBanner.html;
+        el.style.display = "block";
+        el.setAttribute("aria-hidden", "false");
+      }
+    })();
+
+    // =========================================================================
+    // Constants
+    // =========================================================================
+    const FTC_TEXTS = {
+      free: "",
+      affiliate: "제휴 링크 구매 시 수수료를 받습니다.",
+      own_paid: "자사 유료 디지털 상품 안내가 포함됩니다.",
+    };
+
+    const SAMPLE_CAPTION = [
+      "고객 인터뷰와 공개 리뷰, AI에 이렇게 비교시켜 보세요.",
+      "요청이 넓으면 결과도 일반적일 수 있습니다.",
+      "",
+      "[BEFORE] \"우리 제품 마케팅 문구 좀 써줘.\"",
+      "[AFTER] \"우리 [제품]을 [고객]이 왜 안 써볼지 인터뷰 메모와 최근 공개 리뷰를 비교해줘. 의견이 갈리는 지점은 출처와 함께 보여줘. 이어서 1순위 반론을 푸는 광고 문구 2안을 써줘.\"",
+      "",
+      "정리한 Before/After 치트시트는 프로필 링크에서 바로 받으실 수 있습니다.",
+      "#AI마케팅 #ChatGPT #프롬프트 #마케팅자동화 #콘텐츠전략",
+    ].join("\n");
+
+    const PLATFORM_CONFIG = {
+      reels: {
+        label: "9:16 (1080×1920)",
+        ratioClass: "",
+        expectedRatio: 9 / 16,
+        safeBox: { top: "14%", left: "6%", right: "18%", bottom: "26%" },
+        html: `
+          <div class="ov-zone ov-top" style="height: 11%;">
+            <span>9:41</span>
+            <span style="font-size:11px;font-weight:700;">릴스</span>
+            <span>📷</span>
+          </div>
+          <div class="ov-zone ov-right" style="top: 40%; bottom: 19%; width: 16%;">
+            <div class="ov-icon"><span class="circle">♥</span><span>1.2K</span></div>
+            <div class="ov-icon"><span class="circle">💬</span><span>84</span></div>
+            <div class="ov-icon"><span class="circle">➤</span><span>공유</span></div>
+            <div class="ov-icon"><span class="circle">⋯</span></div>
+          </div>
+          <div class="ov-zone ov-bottom" style="height: 23%;">
+            <div class="ov-handle">@aitech.teacher <span class="sub-btn">팔로우</span></div>
+            <div class="ov-line">캡션 첫 줄이 노출되는 영역... 더보기</div>
+            <div class="ov-audio">♪ 오리지널 오디오 · 가림 영역</div>
+          </div>
+        `,
+      },
+      shorts: {
+        label: "9:16 (1080×1920)",
+        ratioClass: "",
+        expectedRatio: 9 / 16,
+        safeBox: { top: "12%", left: "6%", right: "19%", bottom: "24%" },
+        html: `
+          <div class="ov-zone ov-top" style="height: 9%;">
+            <span>‹</span>
+            <span>🔍 &nbsp; ⋮</span>
+          </div>
+          <div class="ov-zone ov-right" style="top: 37%; bottom: 14%; width: 17%;">
+            <div class="ov-icon"><span class="circle">👍</span><span>좋아요</span></div>
+            <div class="ov-icon"><span class="circle">👎</span><span>싫어요</span></div>
+            <div class="ov-icon"><span class="circle">💬</span><span>댓글</span></div>
+            <div class="ov-icon"><span class="circle">↗</span><span>공유</span></div>
+            <div class="ov-icon"><span class="circle">↻</span><span>리믹스</span></div>
+          </div>
+          <div class="ov-zone ov-bottom" style="height: 21%;">
+            <div class="ov-handle">@만약사 <span class="sub-btn">구독</span></div>
+            <div class="ov-line">쇼츠 제목 최대 2줄 가림 영역입니다</div>
+            <div class="ov-audio">♪ 원본 사운드</div>
+          </div>
+        `,
+      },
+      tiktok: {
+        label: "9:16 (1080×1920)",
+        ratioClass: "",
+        expectedRatio: 9 / 16,
+        safeBox: { top: "13%", left: "6%", right: "21%", bottom: "27%" },
+        html: `
+          <div class="ov-zone ov-top" style="height: 10%;">
+            <span>＋</span>
+            <span style="font-size:11px;font-weight:700;">팔로우 &nbsp;|&nbsp; 추천</span>
+            <span>🔍</span>
+          </div>
+          <div class="ov-zone ov-right" style="top: 38%; bottom: 18%; width: 18%;">
+            <div class="ov-icon"><span class="circle">👤</span><span>＋</span></div>
+            <div class="ov-icon"><span class="circle">♥</span><span>2.4K</span></div>
+            <div class="ov-icon"><span class="circle">💬</span><span>96</span></div>
+            <div class="ov-icon"><span class="circle">🔖</span><span>저장</span></div>
+            <div class="ov-icon"><span class="circle">↗</span><span>공유</span></div>
+          </div>
+          <div class="ov-zone ov-bottom" style="height: 24%;">
+            <div class="ov-handle">@aitech.teacher <span class="sub-btn">팔로우</span></div>
+            <div class="ov-line">캡션 첫 줄이 노출되는 영역... 더보기</div>
+            <div class="ov-audio">♪ 오리지널 사운드 · 가림 영역</div>
+          </div>
+        `,
+      },
+      carousel: {
+        label: "4:5 (1080×1350)",
+        ratioClass: "ratio-4-5",
+        expectedRatio: 4 / 5,
+        safeBox: { top: "9%", left: "6%", right: "6%", bottom: "11%" },
+        html: `
+          <div class="ov-zone ov-top" style="height: 8%;">
+            <span>@aitech.teacher</span>
+            <span>1/6</span>
+          </div>
+          <div class="ov-zone ov-bottom" style="height: 9%; padding: 6px 10px;">
+            <div class="ov-audio" style="text-align:right;width:100%;">하단 출처·페이지 점 여백 권장</div>
+          </div>
+        `,
+      },
+      none: {
+        label: "9:16 (원본 보기)",
+        ratioClass: "",
+        expectedRatio: 9 / 16,
+        safeBox: null,
+        html: "",
+      },
+    };
+
+    // =========================================================================
+    // State & DOM Refs
+    // =========================================================================
+    let currentPlatform = "reels";
+    let currentFtc = "free";
+    let currentObjectUrl = null;
+    let currentMediaRatio = null;
+    let previewExpanded = false;
+
+    const phoneFrame = document.getElementById("phone-frame");
+    const overlayLayer = document.getElementById("overlay-layer");
+    const safebox = document.getElementById("safebox");
+    const guideLayer = document.getElementById("guide-layer");
+    const resBadge = document.getElementById("resolution-badge");
+    const opacitySlider = document.getElementById("opacity-slider");
+    const opacityVal = document.getElementById("opacity-val");
+    const ratioStatus = document.getElementById("ratio-status");
+    const sampleCard = document.getElementById("sample-card");
+    const previewImg = document.getElementById("preview-img");
+    const previewVideo = document.getElementById("preview-video");
+    const mediaInput = document.getElementById("media-input");
+
+    const captionInput = document.getElementById("caption-input");
+    const mChars = document.getElementById("m-chars");
+    const mNoSpace = document.getElementById("m-nospace");
+    const mBytes = document.getElementById("m-bytes");
+    const mLines = document.getElementById("m-lines");
+    const mTags = document.getElementById("m-tags");
+    const metricTags = document.getElementById("metric-tags");
+    const tagSummary = document.getElementById("tag-summary");
+    const tagList = document.getElementById("tag-list");
+    const ftcStatus = document.getElementById("ftc-status");
+    const mockFeed = document.getElementById("mock-feed");
+    const foldNote = document.getElementById("fold-note");
+    const foldLimitSelect = document.getElementById("fold-limit-select");
+    const toast = document.getElementById("toast");
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2100);
+    }
+
+    // =========================================================================
+    // Feature 1: Safe-Zone Preview
+    // =========================================================================
+    function renderPlatform() {
+      const cfg = PLATFORM_CONFIG[currentPlatform];
+      resBadge.textContent = cfg.label;
+      phoneFrame.classList.toggle("ratio-4-5", Boolean(cfg.ratioClass));
+      overlayLayer.innerHTML = cfg.html;
+      applyOpacity();
+
+      if (cfg.safeBox && document.getElementById("safebox-toggle").checked) {
+        safebox.style.top = cfg.safeBox.top;
+        safebox.style.left = cfg.safeBox.left;
+        safebox.style.right = cfg.safeBox.right;
+        safebox.style.bottom = cfg.safeBox.bottom;
+        safebox.classList.add("visible");
+      } else {
+        safebox.classList.remove("visible");
+      }
+      updateRatioMessage();
+    }
+
+    function applyOpacity() {
+      const v = Number(opacitySlider.value);
+      opacityVal.textContent = `${v}%`;
+      overlayLayer.style.opacity = (v / 100).toFixed(2);
+      guideLayer.style.opacity = Math.max(0.25, v / 100).toFixed(2);
+      safebox.style.opacity = Math.max(0.35, v / 100).toFixed(2);
+    }
+
+    function updateRatioMessage() {
+      if (currentMediaRatio === null) {
+        ratioStatus.className = "ratio-status";
+        ratioStatus.textContent = "기본 샘플 카드 표시 중 · 실제 이미지/영상을 올리면 원본 비율과 잘림 위험을 자동 확인합니다.";
+        return;
+      }
+      if (currentPlatform === "none") {
+        ratioStatus.className = "ratio-status";
+        ratioStatus.textContent = "플랫폼 오버레이를 끈 상태 · 원본 미디어만 표시합니다.";
+        return;
+      }
+      const expected = PLATFORM_CONFIG[currentPlatform].expectedRatio;
+      const diff = Math.abs(currentMediaRatio - expected) / expected;
+      if (diff <= 0.06) {
+        ratioStatus.className = "ratio-status ok";
+        ratioStatus.textContent = `비율 일치 양호 (${currentMediaRatio.toFixed(2)}:1) · 선택한 플랫폼 프레임과 거의 같습니다.`;
+      } else {
+        ratioStatus.className = "ratio-status warn";
+        ratioStatus.textContent = `비율 주의 (${currentMediaRatio.toFixed(2)}:1 vs 권장 ${expected.toFixed(2)}:1) · 확대·잘림이 발생할 수 있습니다.`;
+      }
+    }
+
+    document.getElementById("platform-seg").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-platform]");
+      if (!btn) return;
+      document.querySelectorAll("#platform-seg button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentPlatform = btn.dataset.platform;
+      renderPlatform();
+    });
+
+    opacitySlider.addEventListener("input", applyOpacity);
+    document.getElementById("guide-toggle").addEventListener("change", (e) => {
+      guideLayer.classList.toggle("visible", e.target.checked);
+    });
+    document.getElementById("safebox-toggle").addEventListener("change", renderPlatform);
+
+    function resetMedia() {
+      if (currentObjectUrl) {
+        URL.revokeObjectURL(currentObjectUrl);
+        currentObjectUrl = null;
+      }
+      previewImg.style.display = "none";
+      previewImg.removeAttribute("src");
+      previewVideo.pause();
+      previewVideo.style.display = "none";
+      previewVideo.removeAttribute("src");
+      sampleCard.style.display = "flex";
+      currentMediaRatio = null;
+      mediaInput.value = "";
+      updateRatioMessage();
+    }
+
+    mediaInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+      currentObjectUrl = URL.createObjectURL(file);
+      sampleCard.style.display = "none";
+
+      if (file.type.startsWith("video/")) {
+        previewImg.style.display = "none";
+        previewVideo.src = currentObjectUrl;
+        previewVideo.style.display = "block";
+        previewVideo.muted = true;
+        previewVideo.play().catch(() => {});
+        previewVideo.onloadedmetadata = () => {
+          if (previewVideo.videoWidth && previewVideo.videoHeight) {
+            currentMediaRatio = previewVideo.videoWidth / previewVideo.videoHeight;
+            updateRatioMessage();
+          }
+        };
+        showToast("로컬 영상 프레임을 불러왔습니다 (서버 전송 없음)");
+      } else {
+        previewVideo.pause();
+        previewVideo.style.display = "none";
+        previewImg.src = currentObjectUrl;
+        previewImg.style.display = "block";
+        previewImg.onload = () => {
+          if (previewImg.naturalWidth && previewImg.naturalHeight) {
+            currentMediaRatio = previewImg.naturalWidth / previewImg.naturalHeight;
+            updateRatioMessage();
+          }
+        };
+        showToast("로컬 이미지를 불러왔습니다 (서버 전송 없음)");
+      }
+    });
+
+    document.getElementById("reset-sample-btn").addEventListener("click", () => {
+      resetMedia();
+      showToast("기본 샘플 카드로 복원했습니다");
+    });
+
+    // =========================================================================
+    // Feature 2: Caption Fold, Metrics & FTC Disclosure
+    // =========================================================================
+    function utf8ByteLength(str) {
+      if (typeof TextEncoder !== "undefined") {
+        return new TextEncoder().encode(str).length;
+      }
+      return unescape(encodeURIComponent(str)).length;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function applyFtcToCaption(mode) {
+      const allLines = Object.values(FTC_TEXTS).filter(Boolean);
+      let text = captionInput.value;
+      const lines = text.split(/\r?\n/);
+      // Remove any existing preset disclosure line from line 1
+      if (lines.length && allLines.includes(lines[0].trim())) {
+        lines.shift();
+        if (lines.length && lines[0].trim() === "") lines.shift();
+      }
+      const nextLine = FTC_TEXTS[mode];
+      if (nextLine) {
+        captionInput.value = [nextLine, ...lines].join("\n").trim();
+      } else {
+        captionInput.value = lines.join("\n").trim();
+      }
+    }
+
+    function checkFtcCompliance(text) {
+      const firstLine = (text.split(/\r?\n/)[0] || "").trim();
+      const needed = FTC_TEXTS[currentFtc];
+      if (currentFtc === "free") {
+        ftcStatus.className = "ftc-status ok";
+        ftcStatus.textContent = "무료 배포 모드: 경제적 대가가 없는 경우 고지 문구가 필요하지 않습니다.";
+        return;
+      }
+      if (firstLine === needed) {
+        ftcStatus.className = "ftc-status ok";
+        ftcStatus.textContent = `적합: 본문 첫 줄에 짧은 고지 문구("${needed}")가 명확히 배치되었습니다.`;
+      } else if (text.includes(needed)) {
+        ftcStatus.className = "ftc-status warn";
+        ftcStatus.textContent = "주의: 고지 문구가 첫 줄이 아닌 아래쪽에 있습니다. 모바일에서 접히지 않도록 첫 줄로 올리세요.";
+      } else {
+        ftcStatus.className = "ftc-status warn";
+        ftcStatus.textContent = `누락: 선택한 모드에 맞춰 첫 줄에 "${needed}" 문구를 추가하세요.`;
+      }
+    }
+
+    function updateCaptionMetrics() {
+      const text = captionInput.value;
+      const chars = [...text].length;
+      const noSpace = [...text.replace(/\s+/g, "")].length;
+      const bytes = utf8ByteLength(text);
+      const lineBreaks = text ? text.split(/\r?\n/).length - 1 : 0;
+      const tags = text.match(/#[가-힣a-zA-Z0-9_]+/g) || [];
+      const uniqueTags = [...new Set(tags)];
+
+      mChars.textContent = chars.toLocaleString("ko-KR");
+      mNoSpace.textContent = noSpace.toLocaleString("ko-KR");
+      mBytes.textContent = bytes.toLocaleString("ko-KR");
+      mLines.textContent = lineBreaks.toLocaleString("ko-KR");
+      mTags.textContent = tags.length.toLocaleString("ko-KR");
+
+      if (tags.length === 0) {
+        metricTags.className = "metric";
+        tagSummary.textContent = "해시태그 없음 (권장 3~5개)";
+      } else if (tags.length >= 3 && tags.length <= 5) {
+        metricTags.className = "metric ok";
+        tagSummary.textContent = `적정 범위: 해시태그 ${tags.length}개 (중복 제외 ${uniqueTags.length}개)`;
+      } else if (tags.length < 3) {
+        metricTags.className = "metric warn";
+        tagSummary.textContent = `다소 적음: ${tags.length}개 (권장 3~5개)`;
+      } else {
+        metricTags.className = "metric warn";
+        tagSummary.textContent = `과다 주의: ${tags.length}개 (핵심 3~5개 압축 권장)`;
+      }
+
+      tagList.innerHTML = uniqueTags
+        .map((t) => `<span class="tag-chip">${escapeHtml(t)}</span>`)
+        .join("");
+
+      checkFtcCompliance(text);
+      renderFoldPreview(text);
+    }
+
+    function renderFoldPreview(text) {
+      const limit = Number(foldLimitSelect.value);
+      const trimmed = text.trim();
+      if (!trimmed) {
+        mockFeed.innerHTML = `<span class="acct">@aitech.teacher</span><span style="color:var(--muted);">캡션을 입력하면 모바일 접힘 미리보기가 표시됩니다.</span>`;
+        foldNote.textContent = "";
+        return;
+      }
+
+      const chars = [...trimmed];
+      const isTruncated = chars.length > limit;
+      if (isTruncated && !previewExpanded) {
+        const visible = chars.slice(0, limit).join("");
+        mockFeed.innerHTML =
+          `<span class="acct">@aitech.teacher</span>${escapeHtml(visible)}` +
+          `<span style="color:var(--muted);">…</span> ` +
+          `<a class="more-link" id="toggle-expand" href="#expand">더보기</a>`;
+        foldNote.textContent = `약 ${limit}자 이후 ${chars.length - limit}자가 '더보기' 뒤에 접힙니다. 핵심 훅·고지 문구가 위 구간에 보이는지 확인하세요.`;
+      } else {
+        mockFeed.innerHTML =
+          `<span class="acct">@aitech.teacher</span>${escapeHtml(trimmed)}` +
+          (isTruncated ? ` <a class="more-link" id="toggle-expand" href="#collapse">접기</a>` : "");
+        foldNote.textContent = isTruncated
+          ? "전체 펼쳐 보기 상태입니다."
+          : `현재 길이(${chars.length}자)는 '더보기' 없이 한 번에 노출될 가능성이 높습니다.`;
+      }
+
+      const toggleEl = document.getElementById("toggle-expand");
+      if (toggleEl) {
+        toggleEl.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          previewExpanded = !previewExpanded;
+          renderFoldPreview(captionInput.value);
+        });
+      }
+    }
+
+    document.getElementById("ftc-seg").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-ftc]");
+      if (!btn) return;
+      document.querySelectorAll("#ftc-seg button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFtc = btn.dataset.ftc;
+      applyFtcToCaption(currentFtc);
+      updateCaptionMetrics();
+      showToast(currentFtc === "free" ? "고지 문구를 제거했습니다" : "공정위 고지 첫 줄을 삽입했습니다");
+    });
+
+    captionInput.addEventListener("input", updateCaptionMetrics);
+    foldLimitSelect.addEventListener("change", () => {
+      previewExpanded = false;
+      renderFoldPreview(captionInput.value);
+    });
+
+    document.getElementById("load-sample-caption").addEventListener("click", () => {
+      captionInput.value = SAMPLE_CAPTION;
+      if (currentFtc !== "free") applyFtcToCaption(currentFtc);
+      previewExpanded = false;
+      updateCaptionMetrics();
+      showToast("예시 캡션을 불러왔습니다");
+    });
+
+    document.getElementById("clear-caption").addEventListener("click", () => {
+      captionInput.value = "";
+      previewExpanded = false;
+      updateCaptionMetrics();
+    });
+
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+      const text = captionInput.value;
+      if (!text.trim()) {
+        showToast("복사할 캡션을 먼저 입력해 주세요");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("캡션을 클립보드에 복사했습니다");
+      } catch (_err) {
+        captionInput.select();
+        document.execCommand("copy");
+        showToast("캡션을 클립보드에 복사했습니다");
+      }
+    });
+
+    // =========================================================================
+    // Theme (dark / light) — preference stays in this browser only (localStorage)
+    // =========================================================================
+    const themeToggle = document.getElementById("theme-toggle");
+    function applyTheme(theme) {
+      const isLight = theme === "light";
+      document.documentElement.setAttribute("data-theme", isLight ? "light" : "dark");
+      themeToggle.textContent = isLight ? "🌙 다크 모드" : "☀️ 라이트 모드";
+      themeToggle.setAttribute("aria-label", isLight ? "라이트 모드 켜짐 · 다크 모드로 전환" : "다크 모드 켜짐 · 라이트 모드로 전환");
+    }
+    (function initTheme() {
+      let saved = null;
+      try {
+        saved = window.localStorage.getItem("t4-theme");
+      } catch (_err) {
+        saved = null;
+      }
+      applyTheme(saved === "light" ? "light" : "dark");
+    })();
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      applyTheme(next);
+      try {
+        window.localStorage.setItem("t4-theme", next);
+      } catch (_err) {}
+    });
+
+    // Initial boot
+    captionInput.value = SAMPLE_CAPTION;
+    renderPlatform();
+    updateCaptionMetrics();
+  </script>
+</body>
+</html>
