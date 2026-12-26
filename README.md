@@ -20,7 +20,8 @@
 3. **다크 / 라이트 테마** — 우측 상단 토글(선택은 브라우저 localStorage에만 저장)
 4. **수익화 슬롯(기본 비활성)** — `window.MONETIZATION_SLOTS.enabled = false`; 정산 계좌·동의 완료 후 `enabled: true`와 슬롯 HTML만 채우면 상·하단에 표시
 5. **크로스링크 슬롯(기본 비활성)** — `window.CROSS_LINKS.t1.url` / `t2.url`에 URL을 넣으면 상·하단에 T1(`@aitech.teacher`)·T2(`2026 연말 테스트`) 링크가 표시
-6. **SEO** — `<title>`, `meta description`, OG, `robots index,follow`, `FAQPage` JSON-LD(질문 4개) + 접이식 FAQ
+6. **SEO** — `<title>`, `meta description`, OG(+`og:url`), `robots index,follow`, `<link rel="canonical">`, `FAQPage` JSON-LD(질문 4개) + 접이식 FAQ
+7. **검색 색인 보조 파일(2026-12-26 추가, 비공개 저장소 상태)** — `sitemap.xml`, `robots.txt` (예상 GitHub Pages 주소 `https://jdjdjehejehejd-bot.github.io/t4-safezone-tool/` 기준. Pages 공개 전환 시 실제 주소와 일치 확인 후 Search Console 등록)
 
 ## 파일
 
@@ -28,6 +29,7 @@
 |---|---|
 | `index.html` | 배포용 단일 파일 (외부 의존성 0) |
 | `README.md` | 이 문서 |
+| `sitemap.xml` · `robots.txt` | 검색 색인 보조 파일 (예상 Pages 주소 기준, 공개 전환 시 확인) |
 
 ## 배포 전 체크리스트 (사용자 승인 후)
 
@@ -37,6 +39,8 @@
 - [ ] `window.CROSS_LINKS.t1.url`(T1 치트시트 공개 URL) / `t2.url`(`https://jdjdjehejehejd-bot.github.io/2026-year-end-test/`) 확정 시 입력
 - [ ] 광고·제휴·후원은 정산 주체·동의 완료 전까지 `MONETIZATION_SLOTS.enabled: false` 유지
 - [ ] 배포 후 모바일 실기기에서 한 번 더 확인
+- [ ] 공개 전환 직후 canonical·`og:url`·`sitemap.xml` 주소가 실제 Pages 주소와 같은지 확인 → Search Console 색인 요청
+- [x] canonical·`og:url`·`sitemap.xml`·`robots.txt` 추가(2026-12-26, 비공개 저장소 상태 — 제미나이 Discussion 31행 제안 반영)
 
 ## 검증 (2026-12-25, 로컬 Chromium headless)
 
