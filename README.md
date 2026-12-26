@@ -2,7 +2,7 @@
 
 무료·무결제·무로그인 정적 웹툴입니다. **단일 `index.html` 파일**로 동작하며 외부 CDN·서버 업로드·개인정보 수집·추적이 없습니다.
 
-- 라이브 예정 주소(미배포): GitHub Pages `main` / root 배포 시 `https://jdjdjehejehejd-bot.github.io/<저장소>/`
+- 라이브 주소(2026-12-26 공개 전환·GitHub Pages 배포): `https://jdjdjehejehejd-bot.github.io/t4-safezone-tool/`
 - 버전: v1.1 (2026-12-25) — 제미나이 원본 v1.0(50,691 bytes) 검수·보완본
 
 ## 기능
@@ -21,7 +21,8 @@
 4. **수익화 슬롯(기본 비활성)** — `window.MONETIZATION_SLOTS.enabled = false`; 정산 계좌·동의 완료 후 `enabled: true`와 슬롯 HTML만 채우면 상·하단에 표시
 5. **크로스링크 슬롯(기본 비활성)** — `window.CROSS_LINKS.t1.url` / `t2.url`에 URL을 넣으면 상·하단에 T1(`@aitech.teacher`)·T2(`2026 연말 테스트`) 링크가 표시
 6. **SEO** — `<title>`, `meta description`, OG(+`og:url`), `robots index,follow`, `<link rel="canonical">`, `FAQPage` JSON-LD(질문 4개) + 접이식 FAQ
-7. **검색 색인 보조 파일(2026-12-26 추가, 비공개 저장소 상태)** — `sitemap.xml`, `robots.txt` (예상 GitHub Pages 주소 `https://jdjdjehejehejd-bot.github.io/t4-safezone-tool/` 기준. Pages 공개 전환 시 실제 주소와 일치 확인 후 Search Console 등록)
+7. **검색 색인 보조 파일(2026-12-26 추가)** — `sitemap.xml`, `robots.txt` (실제 GitHub Pages 주소 `https://jdjdjehejehejd-bot.github.io/t4-safezone-tool/` 기준. 2026-12-26 공개 전환·배포 후 라이브 주소와 일치 확인)
+8. **파비콘** — `favicon.ico`(16·32·48·64px), `favicon.svg` (`<link rel="icon">`로 연결, 라이브 404 콘솔 오류 방지)
 
 ## 파일
 
@@ -29,12 +30,13 @@
 |---|---|
 | `index.html` | 배포용 단일 파일 (외부 의존성 0) |
 | `README.md` | 이 문서 |
-| `sitemap.xml` · `robots.txt` | 검색 색인 보조 파일 (예상 Pages 주소 기준, 공개 전환 시 확인) |
+| `sitemap.xml` · `robots.txt` | 검색 색인 보조 파일 (Pages 실제 주소 기준) |
+| `favicon.ico` · `favicon.svg` | 파비콘 |
 
 ## 배포 전 체크리스트 (사용자 승인 후)
 
-- [ ] 저장소 공개(Public) 여부 및 이름 결정 — 예: `t4-safezone-tool`
-- [ ] GitHub `Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main / (root)` 저장
+- [x] 저장소 공개(Public) 전환 — `jdjdjehejehejd-bot/t4-safezone-tool` (2026-12-26, 비밀값·개인정보 히스토리 점검 완료)
+- [x] GitHub `Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main / (root)` 저장 (2026-12-26, 라이브 HTTP 200 확인)
       (GitHub Actions 워크플로 없음 — 2027-01-01 Actions 쿼터 리셋과 무관)
 - [ ] `window.CROSS_LINKS.t1.url`(T1 치트시트 공개 URL) / `t2.url`(`https://jdjdjehejehejd-bot.github.io/2026-year-end-test/`) 확정 시 입력
 - [ ] 광고·제휴·후원은 정산 주체·동의 완료 전까지 `MONETIZATION_SLOTS.enabled: false` 유지
