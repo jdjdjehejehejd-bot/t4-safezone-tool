@@ -19,7 +19,7 @@
    - 캡션 원클릭 복사
 3. **다크 / 라이트 테마** — 우측 상단 토글(선택은 브라우저 localStorage에만 저장)
 4. **수익화 슬롯(기본 비활성)** — `window.MONETIZATION_SLOTS.enabled = false`; 정산 계좌·동의 완료 후 `enabled: true`와 슬롯 HTML만 채우면 상·하단에 표시
-5. **크로스링크 슬롯(기본 비활성)** — `window.CROSS_LINKS.t1.url` / `t2.url`에 URL을 넣으면 상·하단에 T1(`@aitech.teacher`)·T2(`2026 연말 테스트`) 링크가 표시
+5. **크로스링크 슬롯(2026-12-27 연결 완료)** — `window.CROSS_LINKS.t1.url` = `https://jdjdjehejehejd-bot.github.io/aitech-cheatsheet/` (T1 `@aitech.teacher` 치트시트), `t2.url` = `https://jdjdjehejehejd-bot.github.io/2026-year-end-test/` (T2 2026 연말 테스트) → 상·하단에 링크 카드 표시
 6. **SEO** — `<title>`, `meta description`, OG(+`og:url`), `robots index,follow`, `<link rel="canonical">`, `FAQPage` JSON-LD(질문 4개) + 접이식 FAQ
 7. **검색 색인 보조 파일(2026-12-26 추가)** — `sitemap.xml`, `robots.txt` (실제 GitHub Pages 주소 `https://jdjdjehejehejd-bot.github.io/t4-safezone-tool/` 기준. 2026-12-26 공개 전환·배포 후 라이브 주소와 일치 확인)
 8. **파비콘** — `favicon.ico`(16·32·48·64px), `favicon.svg` (`<link rel="icon">`로 연결, 라이브 404 콘솔 오류 방지)
@@ -38,7 +38,7 @@
 - [x] 저장소 공개(Public) 전환 — `jdjdjehejehejd-bot/t4-safezone-tool` (2026-12-26, 비밀값·개인정보 히스토리 점검 완료)
 - [x] GitHub `Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main / (root)` 저장 (2026-12-26, 라이브 HTTP 200 확인)
       (GitHub Actions 워크플로 없음 — 2027-01-01 Actions 쿼터 리셋과 무관)
-- [ ] `window.CROSS_LINKS.t1.url`(T1 치트시트 공개 URL) / `t2.url`(`https://jdjdjehejehejd-bot.github.io/2026-year-end-test/`) 확정 시 입력
+- [x] `window.CROSS_LINKS.t1.url` = `https://jdjdjehejehejd-bot.github.io/aitech-cheatsheet/` (T1 치트시트 공개 저장소 `jdjdjehejehejd-bot/aitech-cheatsheet`, 2026-12-27 Pages 배포·HTTP 200) / `t2.url` = `https://jdjdjehejehejd-bot.github.io/2026-year-end-test/` 입력 완료 (2026-12-27)
 - [ ] 광고·제휴·후원은 정산 주체·동의 완료 전까지 `MONETIZATION_SLOTS.enabled: false` 유지
 - [ ] 배포 후 모바일 실기기에서 한 번 더 확인
 - [ ] 공개 전환 직후 canonical·`og:url`·`sitemap.xml` 주소가 실제 Pages 주소와 같은지 확인 → Search Console 색인 요청
